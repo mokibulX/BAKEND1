@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>this is the home page</h1>
+    <ul>
+    <% for( let item of list) { %>
+       <div class="post">
+           <li>Username: @<%= item.username %><br></li>
+           <div class="message"></div>
+           <li>Message: <%= item.message %></li>
+           
+           <br>
+           <a href="http://localhost:3000/post/<%= item.id %>">View Post</a>&nbsp;&nbsp;&nbsp;&nbsp;
+           <a href="http://localhost:3000/post/<%= item.id %>/edit">Edit Post</a> &nbsp;
+           <form action="/post/<%= item.id %>?_method=DELETE" method="POST">
+               <button type="submit">Delete</button>
+           </form>
+       </div><br><br>
+    <% } %>
+    </ul>
+
+    <br> <br>
+
+    <a href="http://localhost:3000/post/new">Create a new post</a>
+</body>
+</html>

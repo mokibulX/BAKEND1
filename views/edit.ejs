@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Post</title>
+  </head>
+  <body>
+    <h2>Edit Post</h2>
+    <div class="post">
+      <p>Post ID: <%= post.id %></p>
+      <p>Username: @<%= post.username %></p>
+    </div>
+
+    <form action="/post/<%= post.id %>?_method=PATCH" method="POST">
+      <div>
+        <label for="message">Message:</label><br>
+        <textarea cols="20" rows="5" id="message" name="message" required>
+          <%= post.message %>
+        </textarea>
+      </div>
+      <button type="submit">Update Post</button>
+    </form>
+  </body>
+</html>
